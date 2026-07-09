@@ -1,1 +1,3 @@
+# Ignore local virtual environment directories
 venv/
+.venv/
