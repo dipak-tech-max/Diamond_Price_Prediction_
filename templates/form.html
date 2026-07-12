@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facet — Appraise a Diamond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0b10;
+    --bg-2: #0e1017;
+    --panel: #14161f;
+    --panel-2: #1a1d29;
+    --line: rgba(237,238,242,0.09);
+    --line-strong: rgba(237,238,242,0.16);
+    --text: #edeef2;
+    --muted: #9195a6;
+    --muted-2: #6b6f80;
+    --gold: #c9a961;
+    --gold-bright: #e4c67f;
+    --violet: #b98ce0;
+    --cyan: #79d9d4;
+    --pink: #e69bc0;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --wrap: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: radial-gradient(ellipse 900px 500px at 50% -10%, #171a26 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  img,svg{ display:block; max-width:100%; }
+  ::selection{ background: var(--gold); color: #14161f; }
+  .wrap{ max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+
+  .site-nav{ position: sticky; top:0; z-index: 40; background: rgba(10,11,16,0.72); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .site-nav .wrap{ display:flex; align-items:center; justify-content:space-between; height: 76px; }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0.02em; color: var(--text); }
+  .brand small{ display:block; font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.22em; color: var(--muted-2); text-transform: uppercase; margin-top: 2px; }
+  .brand-mark{ width: 30px; height: 34px; flex-shrink:0; }
+  .nav-cta{
+    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-decoration:none;
+    color: var(--bg); background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    padding: 10px 20px; border-radius: 3px; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .nav-cta:hover{ transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,169,97,0.25); }
+  .nav-cta:focus-visible{ outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+  h1,h2,h3{ font-family: var(--font-display); font-weight: 500; margin: 0; }
+  .eyebrow{ font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); display:flex; align-items:center; gap: 10px; }
+  .eyebrow::before{ content:''; width: 22px; height:1px; background: var(--gold); display:inline-block; }
+
+  .appraise{ padding: 64px 0 100px; }
+  .appraise-head{ max-width: 640px; margin-bottom: 40px; }
+  .appraise-head h1{ font-size: clamp(2rem, 4vw, 2.8rem); margin: 14px 0 12px; }
+  .appraise-head p{ color: var(--muted); font-size: 1.02rem; }
+
+  .layout{ display:grid; grid-template-columns: 1fr 300px; gap: 36px; align-items:start; }
+
+  form.cert{ padding: 4px 0 0; border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--panel), var(--panel-2)); border-radius: 6px; }
+  fieldset{ border:none; margin:0; padding: 28px 30px 30px; border-bottom: 1px solid var(--line); }
+  fieldset:last-of-type{ border-bottom:none; }
+  legend{ font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); padding: 0 0 18px; display:flex; align-items:center; gap:10px; }
+  legend::before{ content:''; width:16px; height:1px; background:var(--gold); }
+
+  .field-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 20px 24px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field.span-2{ grid-column: span 2; }
+  .field label{ font-size: 0.9rem; color: var(--text); }
+  .field .hint{ font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted-2); letter-spacing: 0.03em; }
+
+  .field input, .field select{
+    background: var(--bg-2); border: 1px solid var(--line-strong); color: var(--text);
+    font-family: var(--font-mono); font-size: 0.95rem; padding: 12px 14px; border-radius: 3px;
+    transition: border-color .15s ease, box-shadow .15s ease; width: 100%;
+  }
+  .field input:focus, .field select:focus{ outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,169,97,0.15); }
+  .field input:focus-visible, .field select:focus-visible{ outline: 2px solid var(--gold-bright); outline-offset: 1px; }
+  .field select{
+    appearance:none; cursor:pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) center, calc(100% - 13px) center;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+
+  .submit-row{ padding: 30px; display:flex; justify-content:flex-end; }
+  .btn-primary{
+    font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.04em; color: var(--bg);
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold)); padding: 15px 30px; border: none;
+    border-radius: 3px; cursor:pointer; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,169,97,0.28); }
+  .btn-primary:focus-visible{ outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+  .side{ position: sticky; top: 96px; display:flex; flex-direction:column; gap:20px; }
+  .side-gem{ width: 140px; margin: 0 auto; }
+
+  .result-panel{ border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--panel), var(--panel-2)); border-radius: 6px; padding: 26px 24px; text-align:center; }
+  .result-panel .eyebrow{ justify-content:center; margin-bottom: 14px; }
+  .result-panel .price{ font-family: var(--font-display); font-size: 2.3rem; color: var(--gold-bright); }
+  .result-panel .price sup{ font-size: 1.1rem; top:-1em; color: var(--muted); font-family: var(--font-mono); }
+  .result-panel .note{ font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted-2); margin-top: 12px; letter-spacing: 0.03em; }
+
+  .placeholder-panel{ border: 1px dashed var(--line-strong); border-radius: 6px; padding: 26px 24px; text-align:center; color: var(--muted); font-size: 0.9rem; }
+  .placeholder-panel .eyebrow{ justify-content:center; margin-bottom: 14px; }
+
+  .site-footer{ border-top: 1px solid var(--line); margin-top: 60px; padding: 56px 0 40px; }
+  .site-footer .wrap{ display:flex; flex-wrap:wrap; gap: 24px; align-items:center; justify-content:space-between; }
+  .footer-note{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted-2); max-width: 480px; line-height: 1.7; }
+  .footer-links{ display:flex; gap:28px; font-size:0.9rem; }
+  .footer-links a{ text-decoration:none; color: var(--muted); border-bottom: 1px solid transparent; transition: border-color .15s, color .15s; }
+  .footer-links a:hover{ color: var(--text); border-color: var(--line-strong); }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+
+  @media (max-width: 880px){
+    .layout{ grid-template-columns: 1fr; }
+    .side{ position:static; order:-1; }
+    .field-grid{ grid-template-columns: 1fr; }
+    .field.span-2{ grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 40 46" aria-hidden="true">
+        <defs>
+          <linearGradient id="navGemGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e4c67f"/>
+            <stop offset="55%" stop-color="#c9a961"/>
+            <stop offset="100%" stop-color="#8f7440"/>
+          </linearGradient>
+        </defs>
+        <path d="M15,5.5 L25,5.5 L33.5,17.5 L20,43 L6.5,17.5 Z" fill="url(#navGemGrad2)" stroke="rgba(237,238,242,0.35)" stroke-width="0.6"/>
+        <path d="M15,5.5 L20,43 M25,5.5 L20,43 M6.5,17.5 L33.5,17.5" stroke="rgba(10,11,16,0.35)" stroke-width="0.5" fill="none"/>
+      </svg>
+      <span>Facet<small>Diamond Appraisal Engine</small></span>
+    </a>
+    <a class="nav-cta" href="{{ url_for('predict_datapoint') }}">Get an estimate</a>
+  </div>
+</nav>
+
+<section class="appraise">
+  <div class="wrap">
+    <div class="appraise-head">
+      <span class="eyebrow">Appraisal form</span>
+      <h1>Enter the stone's own numbers.</h1>
+      <p>Everything here is measured off the diamond itself — nothing about the seller, the setting, or the certificate it came with. Fill in what a grading report would tell you.</p>
+    </div>
+
+    <div class="layout">
+      <form class="cert" method="POST" action="{{ url_for('predict_datapoint') }}">
+
+        <fieldset>
+          <legend>The Four Cs</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="carat">Carat weight</label>
+              <input type="number" step="0.01" min="0.1" max="6" id="carat" name="carat" placeholder="0.70" value="{{ request.form.get('carat', '') }}" required>
+              <span class="hint">carats (0.2g each)</span>
+            </div>
+            <div class="field">
+              <label for="cut">Cut grade</label>
+              <select id="cut" name="cut" required>
+                <option value="" disabled {{ '' if request.form.get('cut') else 'selected' }}>Select grade</option>
+                {% for c in ['Fair','Good','Very Good','Premium','Ideal'] %}
+                <option value="{{ c }}" {{ 'selected' if request.form.get('cut')==c else '' }}>{{ c }}</option>
+                {% endfor %}
+              </select>
+              <span class="hint">facet proportion &amp; symmetry</span>
+            </div>
+            <div class="field">
+              <label for="color">Color grade</label>
+              <select id="color" name="color" required>
+                <option value="" disabled {{ '' if request.form.get('color') else 'selected' }}>Select grade</option>
+                {% for c in ['D','E','F','G','H','I','J'] %}
+                <option value="{{ c }}" {{ 'selected' if request.form.get('color')==c else '' }}>{{ c }}</option>
+                {% endfor %}
+              </select>
+              <span class="hint">D colorless → J faint tint</span>
+            </div>
+            <div class="field">
+              <label for="clarity">Clarity grade</label>
+              <select id="clarity" name="clarity" required>
+                <option value="" disabled {{ '' if request.form.get('clarity') else 'selected' }}>Select grade</option>
+                {% for c in ['FL','IF','VVS1','VVS2','VS1','VS2','SI1','SI2','I1'] %}
+                <option value="{{ c }}" {{ 'selected' if request.form.get('clarity')==c else '' }}>{{ c }}</option>
+                {% endfor %}
+              </select>
+              <span class="hint">inclusions under 10x loupe</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Proportions</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="depth">Depth</label>
+              <input type="number" step="0.1" min="40" max="80" id="depth" name="depth" placeholder="61.5" value="{{ request.form.get('depth', '') }}" required>
+              <span class="hint">total depth, % of diameter</span>
+            </div>
+            <div class="field">
+              <label for="table">Table</label>
+              <input type="number" step="0.1" min="40" max="80" id="table" name="table" placeholder="57.0" value="{{ request.form.get('table', '') }}" required>
+              <span class="hint">table width, % of diameter</span>
+            </div>
+            <div class="field">
+              <label for="x">Length (x)</label>
+              <input type="number" step="0.01" min="0" max="12" id="x" name="x" placeholder="5.70" value="{{ request.form.get('x', '') }}" required>
+              <span class="hint">millimetres</span>
+            </div>
+            <div class="field">
+              <label for="y">Width (y)</label>
+              <input type="number" step="0.01" min="0" max="12" id="y" name="y" placeholder="5.73" value="{{ request.form.get('y', '') }}" required>
+              <span class="hint">millimetres</span>
+            </div>
+            <div class="field span-2">
+              <label for="z">Height (z)</label>
+              <input type="number" step="0.01" min="0" max="10" id="z" name="z" placeholder="3.52" value="{{ request.form.get('z', '') }}" required>
+              <span class="hint">millimetres, table to culet</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="submit-row">
+          <button type="submit" class="btn-primary">Appraise this diamond →</button>
+        </div>
+      </form>
+
+      <aside class="side">
+        <svg class="side-gem" viewBox="0 0 400 460" aria-hidden="true">
+          <defs>
+            <clipPath id="gemClipSide">
+              <path d="M150,55 L250,55 L335,175 L200,430 L65,175 Z"/>
+            </clipPath>
+            <linearGradient id="shineSide" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.55"/>
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(10,11,16,0.55)" stroke-width="1.4" stroke-linejoin="round">
+            <polygon points="150,55 250,55 217.5,142.75 182.5,142.75" fill="#efe6c8"/>
+            <polygon points="250,55 335,175 247.25,184.75 217.5,142.75" fill="#d7c9e6"/>
+            <polygon points="335,175 200,430 200,274 247.25,184.75" fill="#9fdad4"/>
+            <polygon points="200,430 65,175 152.75,184.75 200,274" fill="#e6b8d2"/>
+            <polygon points="65,175 150,55 182.5,142.75 152.75,184.75" fill="#cdbef0"/>
+            <polygon points="182.5,142.75 217.5,142.75 247.25,184.75 200,274 152.75,184.75" fill="#f4ecd6"/>
+          </g>
+          <g clip-path="url(#gemClipSide)">
+            <rect x="-80" y="0" width="90" height="460" fill="url(#shineSide)" transform="rotate(18 200 230)">
+              <animateTransform attributeName="transform" type="translate"
+                values="-40 0; 480 0; -40 0" dur="5.5s" repeatCount="indefinite" additive="sum"/>
+            </rect>
+          </g>
+          <path d="M150,55 L250,55 L335,175 L200,430 L65,175 Z" fill="none" stroke="rgba(237,238,242,0.5)" stroke-width="1.5"/>
+        </svg>
+
+        {% if final_result is defined %}
+        <div class="result-panel">
+          <span class="eyebrow">Estimated price</span>
+          <div class="price"><sup>$</sup>{{ final_result }}</div>
+          <p class="note">Modelled estimate from the values entered above — a reference point, not a formal valuation.</p>
+        </div>
+        {% else %}
+        <div class="placeholder-panel">
+          <span class="eyebrow">Estimated price</span>
+          <p>Fill in the form and submit to see the modelled estimate here.</p>
+        </div>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-note">Facet estimates a fair market price from a stone's own measurements — the 4Cs and its physical proportions. It is a modelled estimate for reference, not a formal appraisal or grading report.</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="{{ url_for('predict_datapoint') }}">Predict</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facet — Diamond Price Appraisal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Space+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0b10;
+    --bg-2: #0e1017;
+    --panel: #14161f;
+    --panel-2: #1a1d29;
+    --line: rgba(237,238,242,0.09);
+    --line-strong: rgba(237,238,242,0.16);
+    --text: #edeef2;
+    --muted: #9195a6;
+    --muted-2: #6b6f80;
+    --gold: #c9a961;
+    --gold-bright: #e4c67f;
+    --violet: #b98ce0;
+    --cyan: #79d9d4;
+    --pink: #e69bc0;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --wrap: 1120px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: radial-gradient(ellipse 900px 500px at 50% -10%, #171a26 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  img,svg{ display:block; max-width:100%; }
+  ::selection{ background: var(--gold); color: #14161f; }
+  .wrap{ max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+
+  .site-nav{ position: sticky; top:0; z-index: 40; background: rgba(10,11,16,0.72); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .site-nav .wrap{ display:flex; align-items:center; justify-content:space-between; height: 76px; }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; font-family: var(--font-display); font-size: 1.35rem; letter-spacing: 0.02em; color: var(--text); }
+  .brand small{ display:block; font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.22em; color: var(--muted-2); text-transform: uppercase; margin-top: 2px; }
+  .brand-mark{ width: 30px; height: 34px; flex-shrink:0; }
+  .nav-cta{
+    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; text-decoration:none;
+    color: var(--bg); background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    padding: 10px 20px; border-radius: 3px; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .nav-cta:hover{ transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,169,97,0.25); }
+  .nav-cta:focus-visible{ outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+
+  .hero{ padding: 88px 0 60px; display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items:center; }
+  .hero h1{ font-size: clamp(2.4rem, 4.6vw, 4rem); line-height: 1.05; letter-spacing: -0.01em; margin: 18px 0 22px; }
+  .hero h1 em{ font-style: italic; background: linear-gradient(100deg, var(--gold-bright), var(--pink) 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lede{ font-size: 1.08rem; color: var(--muted); max-width: 480px; margin: 0 0 32px; }
+  .hero-ctas{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .btn-primary{
+    font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.04em; text-decoration:none;
+    color: var(--bg); background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    padding: 15px 28px; border-radius: 3px; transition: transform .15s ease, box-shadow .15s ease; border:none; cursor:pointer; display:inline-block;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 28px rgba(201,169,97,0.28); }
+  .btn-primary:focus-visible{ outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+  .btn-ghost{ font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); text-decoration:none; border-bottom: 1px solid var(--line-strong); padding-bottom: 3px; transition: color .15s ease, border-color .15s ease; }
+  .btn-ghost:hover{ color: var(--text); border-color: var(--gold); }
+  .hero-gem{ width: 100%; max-width: 380px; margin: 0 auto; }
+
+  section.block{ padding: 70px 0; border-top: 1px solid var(--line); }
+  .block-head{ max-width: 620px; margin-bottom: 44px; }
+  .block-head h2{ font-size: clamp(1.7rem, 3vw, 2.3rem); margin-top: 14px; }
+  .block-head p{ color: var(--muted); margin-top: 14px; font-size: 1.02rem; }
+  .eyebrow{ font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); display:flex; align-items:center; gap: 10px; }
+  .eyebrow::before{ content:''; width: 22px; height:1px; background: var(--gold); display:inline-block; }
+  h1,h2,h3{ font-family: var(--font-display); font-weight: 500; margin: 0; }
+
+  .cs-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .c-card{ background: var(--panel); padding: 30px 24px 26px; }
+  .c-card .letter{ font-family: var(--font-display); font-style: italic; font-size: 2.6rem; color: var(--gold); line-height: 1; }
+  .c-card h3{ font-size: 1.15rem; margin: 14px 0 8px; }
+  .c-card p{ color: var(--muted); font-size: 0.92rem; margin: 0 0 18px; }
+  .scale-track{ height: 6px; border-radius: 3px; overflow:hidden; display:flex; margin-bottom: 8px; }
+  .scale-track span{ height:100%; flex:1; }
+  .scale-labels{ display:flex; justify-content:space-between; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.05em; color: var(--muted-2); }
+
+  .cert{ border: 1px solid var(--line-strong); background: linear-gradient(180deg, var(--panel), var(--panel-2)); border-radius: 6px; overflow:hidden; }
+  .cert-top{ display:flex; justify-content:space-between; align-items:center; padding: 20px 28px; border-bottom: 1px dashed var(--line-strong); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted-2); text-transform: uppercase; }
+  .spec-row{ display:grid; grid-template-columns: 160px 110px 1fr; gap: 20px; padding: 20px 28px; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .spec-row:last-child{ border-bottom:none; }
+  .spec-row .label{ font-size: 0.98rem; }
+  .spec-row .label .sub{ display:block; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted-2); margin-top: 3px; letter-spacing: 0.06em; }
+  .spec-row .value{ font-family: var(--font-mono); color: var(--gold-bright); font-size: 1.05rem; }
+  .spec-row .desc{ color: var(--muted); font-size: 0.9rem; }
+
+  .model-strip{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .model-strip .num{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+  .model-strip h3{ font-size: 1.15rem; margin: 10px 0 8px; }
+  .model-strip p{ color: var(--muted); font-size: 0.94rem; margin:0; }
+
+  .closing{ text-align:center; padding: 90px 0 40px; }
+  .closing h2{ font-size: clamp(1.9rem, 4vw, 2.7rem); max-width: 640px; margin: 0 auto 26px; }
+
+  .site-footer{ border-top: 1px solid var(--line); margin-top: 60px; padding: 56px 0 40px; }
+  .site-footer .wrap{ display:flex; flex-wrap:wrap; gap: 24px; align-items:center; justify-content:space-between; }
+  .footer-note{ font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted-2); max-width: 480px; line-height: 1.7; }
+  .footer-links{ display:flex; gap:28px; font-size:0.9rem; }
+  .footer-links a{ text-decoration:none; color: var(--muted); border-bottom: 1px solid transparent; transition: border-color .15s, color .15s; }
+  .footer-links a:hover{ color: var(--text); border-color: var(--line-strong); }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+
+  @media (max-width: 880px){
+    .hero{ grid-template-columns: 1fr; padding-top: 56px; }
+    .hero-gem{ max-width: 260px; order:-1; }
+    .cs-grid{ grid-template-columns: repeat(2,1fr); }
+    .spec-row{ grid-template-columns: 1fr; gap: 4px; }
+    .model-strip{ grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 40 46" aria-hidden="true">
+        <defs>
+          <linearGradient id="navGemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e4c67f"></stop>
+            <stop offset="55%" stop-color="#c9a961"></stop>
+            <stop offset="100%" stop-color="#8f7440"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M15,5.5 L25,5.5 L33.5,17.5 L20,43 L6.5,17.5 Z" fill="url(#navGemGrad)" stroke="rgba(237,238,242,0.35)" stroke-width="0.6"></path>
+        <path d="M15,5.5 L20,43 M25,5.5 L20,43 M6.5,17.5 L33.5,17.5" stroke="rgba(10,11,16,0.35)" stroke-width="0.5" fill="none"></path>
+      </svg>
+      <span>Facet<small>Diamond Appraisal Engine</small></span>
+    </a>
+    <a class="nav-cta" href="{{ url_for('predict_datapoint') }}">Get an estimate</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap" style="display:contents;">
+    <div>
+      <span class="eyebrow">Nine measurements, one number</span>
+      <h1>Every stone <em>argues its own price</em> — you just have to read it.</h1>
+      <p class="lede">Facet reads a diamond the way a grader does: weight, cut, color and clarity, then the quiet proportions — depth, table, and the stone's own length, width and height. A model trained on real sales turns that reading into a price.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="{{ url_for('predict_datapoint') }}">Appraise a diamond →</a>
+        <a class="btn-ghost" href="#the-4cs">See how it reads a stone</a>
+      </div>
+    </div>
+    <div class="hero-gem">
+      <svg viewBox="0 0 400 460" aria-hidden="true">
+        <defs>
+          <clipPath id="gemClip">
+            <path d="M150,55 L250,55 L335,175 L200,430 L65,175 Z"></path>
+          </clipPath>
+          <linearGradient id="shine" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0"></stop>
+            <stop offset="45%" stop-color="#ffffff" stop-opacity="0.55"></stop>
+            <stop offset="55%" stop-color="#ffffff" stop-opacity="0.55"></stop>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <g stroke="rgba(10,11,16,0.55)" stroke-width="1.4" stroke-linejoin="round">
+          <polygon points="150,55 250,55 217.5,142.75 182.5,142.75" fill="#efe6c8"></polygon>
+          <polygon points="250,55 335,175 247.25,184.75 217.5,142.75" fill="#d7c9e6"></polygon>
+          <polygon points="335,175 200,430 200,274 247.25,184.75" fill="#9fdad4"></polygon>
+          <polygon points="200,430 65,175 152.75,184.75 200,274" fill="#e6b8d2"></polygon>
+          <polygon points="65,175 150,55 182.5,142.75 152.75,184.75" fill="#cdbef0"></polygon>
+          <polygon points="182.5,142.75 217.5,142.75 247.25,184.75 200,274 152.75,184.75" fill="#f4ecd6"></polygon>
+        </g>
+        <g clip-path="url(#gemClip)">
+          <rect x="-80" y="0" width="90" height="460" fill="url(#shine)" transform="rotate(18 200 230)">
+            <animateTransform attributeName="transform" type="translate" values="-40 0; 480 0; -40 0" dur="5.5s" repeatCount="indefinite" additive="sum"></animateTransform>
+          </rect>
+        </g>
+        <path d="M150,55 L250,55 L335,175 L200,430 L65,175 Z" fill="none" stroke="rgba(237,238,242,0.5)" stroke-width="1.5"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="the-4cs">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Grading fundamentals</span>
+      <h2>The Four Cs</h2>
+      <p>These are the traits a gemologist grades by eye and loupe. They carry the most weight in the model too — quite literally, starting with carat.</p>
+    </div>
+
+    <div class="cs-grid">
+      <div class="c-card">
+        <span class="letter">Ca.</span>
+        <h3>Carat</h3>
+        <p>Physical weight — 1 carat = 0.2 grams. Price rarely scales in a straight line; jumps at round numbers like 1.00ct are steep.</p>
+        <div class="scale-track">
+          <span style="background:#6b6f80"></span><span style="background:#9195a6"></span><span style="background:#c9a961"></span><span style="background:#e4c67f"></span>
+        </div>
+        <div class="scale-labels"><span>0.2ct</span><span>1ct</span><span>3ct+</span></div>
+      </div>
+
+      <div class="c-card">
+        <span class="letter">Cu.</span>
+        <h3>Cut</h3>
+        <p>How well the facets are proportioned and angled to return light. Graded from Fair up to Ideal — the only C entirely decided by human hands.</p>
+        <div class="scale-track">
+          <span style="background:#5c5140"></span><span style="background:#8a7550"></span><span style="background:#c9a961"></span><span style="background:#e4c67f"></span><span style="background:#f6e6b8"></span>
+        </div>
+        <div class="scale-labels"><span>Fair</span><span>Premium</span><span>Ideal</span></div>
+      </div>
+
+      <div class="c-card">
+        <span class="letter">Co.</span>
+        <h3>Color</h3>
+        <p>Graded D–Z on absence of color. D is icy and colorless; the scale warms toward faint yellow as it descends toward J and beyond.</p>
+        <div class="scale-track">
+          <span style="background:#f4f2ee"></span><span style="background:#eee8d8"></span><span style="background:#e3d5ab"></span><span style="background:#cdb877"></span>
+        </div>
+        <div class="scale-labels"><span>D</span><span>G</span><span>J</span></div>
+      </div>
+
+      <div class="c-card">
+        <span class="letter">Cl.</span>
+        <h3>Clarity</h3>
+        <p>Internal inclusions and surface blemishes, judged under 10x magnification — from Flawless down through the Included grades.</p>
+        <div class="scale-track">
+          <span style="background:#e4c67f"></span><span style="background:#79d9d4"></span><span style="background:#b98ce0"></span><span style="background:#6b6f80"></span>
+        </div>
+        <div class="scale-labels"><span>FL</span><span>VS</span><span>I1</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Beyond the 4Cs</span>
+      <h2>The proportions a report doesn't headline</h2>
+      <p>Two stones can share carat, color and clarity and still look different in the hand. Depth, table and the raw millimetre dimensions are what the model reads to tell them apart.</p>
+    </div>
+
+    <div class="cert">
+      <div class="cert-top"><span>Facet · Measurement Reference</span><span>mm / %</span></div>
+      <div class="spec-row">
+        <div class="label">Depth<span class="sub">total depth %</span></div>
+        <div class="value">~61.5%</div>
+        <div class="desc">Height of the stone from table to culet, as a percentage of average girdle diameter. Too deep or too shallow, and light leaks out the sides instead of back to the eye.</div>
+      </div>
+      <div class="spec-row">
+        <div class="label">Table<span class="sub">table %</span></div>
+        <div class="value">~57%</div>
+        <div class="desc">Width of the flat top facet relative to the stone's widest point — the "window" light enters and exits through.</div>
+      </div>
+      <div class="spec-row">
+        <div class="label">Length · Width · Height<span class="sub">x / y / z</span></div>
+        <div class="value">mm</div>
+        <div class="desc">The stone's actual footprint and depth in millimetres — the raw geometry carat and depth% are both derived from.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Under the loupe</span>
+      <h2>How the estimate is built</h2>
+    </div>
+    <div class="model-strip">
+      <div>
+        <span class="num">Training data</span>
+        <h3>Real transacted stones</h3>
+        <p>The model learns from historical diamond sales — each stone's 4Cs and proportions, paired with the price it actually sold for.</p>
+      </div>
+      <div>
+        <span class="num">Learning</span>
+        <h3>Pattern, not price list</h3>
+        <p>Rather than looking anything up, it learns how carat, cut, color, clarity and geometry interact to move price — including the jumps at round-number carats.</p>
+      </div>
+      <div>
+        <span class="num">Output</span>
+        <h3>A single estimate</h3>
+        <p>Enter a stone's own numbers on the appraisal page and get back one modelled price — a reference point, not a formal valuation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;">Ready when you are</span>
+    <h2 style="margin-top:16px;">Bring your own stone's numbers.<br>Facet will do the reading.</h2>
+    <br><br>
+    <a class="btn-primary" href="{{ url_for('predict_datapoint') }}">Appraise a diamond →</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-note">Facet estimates a fair market price from a stone's own measurements — the 4Cs and its physical proportions. It is a modelled estimate for reference, not a formal appraisal or grading report.</p>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="{{ url_for('predict_datapoint') }}">Predict</a>
+    </div>
+  </div>
+</footer>
+
+
+
+</body></html>
